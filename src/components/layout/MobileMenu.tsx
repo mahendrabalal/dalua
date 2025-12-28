@@ -5,9 +5,17 @@ interface MobileMenuProps {
     isOpen: boolean;
     setIsOpen: (v: boolean) => void;
     onViewMenu: () => void;
+    onNavigate?: (page: string) => void;
 }
 
-export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, setIsOpen, onViewMenu }) => {
+export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, setIsOpen, onViewMenu, onNavigate }) => {
+    const handleNavClick = (page: string) => {
+        setIsOpen(false);
+        if (onNavigate) {
+            onNavigate(page);
+        }
+    };
+
     return (
         <>
             {/* Backdrop */}
@@ -23,12 +31,12 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, setIsOpen, onVie
                 }`}>
                 <div className="p-6 border-b border-white/10">
                     <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
+                        <button onClick={() => handleNavClick('home')} className="flex items-center gap-3">
                             <div className="w-10 h-10 rounded-full border-2 border-gold-400 p-0.5 relative overflow-hidden">
                                 <img src="/images/logo/logo.jpg" alt="Dalua Logo" className="w-full h-full object-cover rounded-full" />
                             </div>
                             <span className="font-serif font-bold text-lg tracking-wide">DALUA COM AMOR</span>
-                        </div>
+                        </button>
                         <button
                             onClick={() => setIsOpen(false)}
                             className="text-white/60 hover:text-white transition-colors p-2"
@@ -48,27 +56,18 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, setIsOpen, onVie
                     >
                         Menu
                     </button>
-                    <a
-                        href="#about"
-                        className="block text-lg font-semibold hover:text-gold-400 transition-colors"
-                        onClick={() => setIsOpen(false)}
+                    <button
+                        className="block text-lg font-semibold hover:text-gold-400 transition-colors text-left w-full"
+                        onClick={() => handleNavClick('about')}
                     >
                         About Us
-                    </a>
-                    <a
-                        href="#"
-                        className="block text-lg font-semibold hover:text-gold-400 transition-colors"
-                        onClick={() => setIsOpen(false)}
-                    >
-                        Delivery Info
-                    </a>
-                    <a
-                        href="#"
-                        className="block text-lg font-semibold hover:text-gold-400 transition-colors"
-                        onClick={() => setIsOpen(false)}
+                    </button>
+                    <button
+                        className="block text-lg font-semibold hover:text-gold-400 transition-colors text-left w-full"
+                        onClick={() => handleNavClick('contact')}
                     >
                         Contact
-                    </a>
+                    </button>
                     <div className="pt-6 border-t border-white/10">
                         <div className="flex gap-4">
                             <a
